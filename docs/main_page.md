@@ -94,7 +94,7 @@ To maximize throughput between Raspberry Pi or other Linux devices, run the foll
 @warning Make sure to set the Network and IP to your RPi Network and IP in the following command:
 
 ```shell
-sudo ip route replace 10.1.3.0/24 dev tun_nrf24 proto kernel scope link src 10.1.3.66 \
+sudo ip route replace 10.10.2.0/24 dev tun_nrf24 proto kernel scope link src 10.10.2.2 \
     mtu lock 1500 advmss 1460 window 1460 \
     initcwnd 1 cwnd lock 1 initrwnd 1 quickack 1
 ```
