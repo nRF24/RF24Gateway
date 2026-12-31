@@ -90,15 +90,16 @@ sudo sysctl -w net.ipv4.ip_forward=1
 sudo iptables -t nat -A POSTROUTING -j MASQUERADE
 ```
 
-To maximize throughput between Raspberry Pi or other Linux devices, run the following commands:
-@warning These commands can severely impact other network functionality. Run `sudo sysctl net.ipv4.tcp_wmem` and `sudo sysctl net.ipv4.tcp_rmem` to get the default settings so they can be restored.
+To maximize throughput between Raspberry Pi or other Linux devices, run the following commands after bringing up the TUN interface:
+@warning Make sure to set the Network and IP to your RPi Network and IP in the following command:
 
 ```shell
-sudo sysctl net.ipv4.tcp_wmem="1500 1500 1500"
-sudo sysctl net.ipv4.tcp_rmem="1500 1500 1500"
+sudo ip route replace 10.1.3.0/24 dev tun_nrf24 proto kernel scope link src 10.1.3.66 \
+    mtu lock 1500 advmss 1460 window 1460 \
+    initcwnd 1 cwnd lock 1 initrwnd 1 quickack 1
 ```
 
-These changes are only temporary and need to be run each time after reboot of the operating system. To make them permanent, edit `/etc/sysctl.conf`
+These changes are only temporary and need to be run each time after reboot of the operating system.
 
 See <http://nRF24.github.io/RF24Ethernet/ConfigAndSetup.html> for more info
 
