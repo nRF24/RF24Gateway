@@ -517,7 +517,7 @@ void ESBGateway<mesh_t, network_t, radio_t>::handleRadioOut()
 
     uint32_t txQueueTimer = millis();
 
-    while (!txQueue.empty() && network.external_queue.size() == 0) {
+    if (!txQueue.empty() && network.external_queue.size() == 0) {
 
         uint32_t queueSize = txQueue.size();
         if (millis() - txQueueTimer > 750 && queueSize >= 10) {
@@ -544,7 +544,7 @@ void ESBGateway<mesh_t, network_t, radio_t>::handleRadioOut()
         // Ensure that at the length of the payload includes at least the MAC address
         if (msgTx->size < 6) {
             txQueue.pop();
-            continue;
+            return;
         }
 
         if (!config_TUN) { // TAP can use RF24Mesh for address assignment, but will still use ARP for address resolution
@@ -607,7 +607,7 @@ void ESBGateway<mesh_t, network_t, radio_t>::handleRadioOut()
             // Ensure that at least the 20-byte TCP/IP header is available
             if (msgTx->size < 20) {
                 txQueue.pop();
-                continue;
+                return;
             }
 
             uint8_t lastOctet = tmp[19];
